@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* CityCart Brand Colors - OKLCH: L C H */
+    --brand-orange: 0.702 0.191 47.604;
+    --brand-orange-dark: 0.62 0.18 44;
+    --brand-green: 0.527 0.154 150.069;
+    --brand-green-dark: 0.45 0.14 148;
+    --brand-navy: 0.18 0.04 265;
+    --brand-cream: 0.97 0.015 85;
+
+    /* Semantic tokens */
+    --background: 0.985 0.005 95;
+    --foreground: 0.18 0.04 265;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 265;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 265;
+    --primary: 0.702 0.191 47.604;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.97 0.015 85;
+    --secondary-foreground: 0.18 0.04 265;
+    --muted: 0.945 0.012 85;
+    --muted-foreground: 0.48 0.02 265;
+    --accent: 0.527 0.154 150.069;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.015 85;
+    --input: 0.88 0.015 85;
+    --ring: 0.702 0.191 47.604;
+    --chart-1: 0.702 0.191 47.604;
+    --chart-2: 0.527 0.154 150.069;
+    --chart-3: 0.18 0.04 265;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.18 0.04 265;
+    --sidebar-primary: 0.702 0.191 47.604;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.97 0.015 85;
+    --sidebar-accent-foreground: 0.18 0.04 265;
+    --sidebar-border: 0.88 0.015 85;
+    --sidebar-ring: 0.702 0.191 47.604;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .font-sora {
+    font-family: 'Sora', sans-serif;
+  }
+
+  .font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .text-brand-orange {
+    color: oklch(var(--brand-orange));
+  }
+
+  .text-brand-green {
+    color: oklch(var(--brand-green));
+  }
+
+  .bg-brand-orange {
+    background-color: oklch(var(--brand-orange));
+  }
+
+  .bg-brand-orange-dark {
+    background-color: oklch(var(--brand-orange-dark));
+  }
+
+  .bg-brand-green {
+    background-color: oklch(var(--brand-green));
+  }
+
+  .bg-brand-navy {
+    background-color: oklch(var(--brand-navy));
+  }
+
+  .bg-brand-cream {
+    background-color: oklch(var(--brand-cream));
+  }
+
+  .border-brand-orange {
+    border-color: oklch(var(--brand-orange));
+  }
+
+  .border-brand-green {
+    border-color: oklch(var(--brand-green));
+  }
+
+  .gradient-hero {
+    background: linear-gradient(
+      135deg,
+      oklch(0.18 0.04 265 / 0.88) 0%,
+      oklch(0.18 0.04 265 / 0.6) 50%,
+      oklch(0.702 0.191 47.604 / 0.35) 100%
+    );
+  }
+
+  .gradient-orange {
+    background: linear-gradient(
+      135deg,
+      oklch(0.702 0.191 47.604) 0%,
+      oklch(0.75 0.18 55) 100%
+    );
+  }
+
+  .gradient-green {
+    background: linear-gradient(
+      135deg,
+      oklch(0.527 0.154 150.069) 0%,
+      oklch(0.58 0.16 160) 100%
+    );
+  }
+
+  .gradient-navy {
+    background: linear-gradient(
+      135deg,
+      oklch(0.18 0.04 265) 0%,
+      oklch(0.22 0.05 270) 100%
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px oklch(0.18 0.04 265 / 0.14);
+  }
+
+  .whatsapp-pulse {
+    position: relative;
+  }
+
+  .whatsapp-pulse::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: oklch(0.527 0.154 150.069 / 0.5);
+    animation: whatsapp-ring 2.5s ease-out infinite;
+  }
+
+  .whatsapp-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    background: oklch(0.527 0.154 150.069 / 0.25);
+    animation: whatsapp-ring 2.5s ease-out infinite 0.5s;
+  }
+
+  @keyframes whatsapp-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  @keyframes ticker-slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-ticker {
+    animation: ticker-slide 20s linear infinite;
+  }
+
+  .section-divider {
+    width: 60px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, oklch(0.702 0.191 47.604), oklch(0.527 0.154 150.069));
+  }
+}
